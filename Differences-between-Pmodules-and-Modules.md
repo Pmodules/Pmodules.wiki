@@ -51,8 +51,8 @@ module use GROUP
 ```
 modulepath-label $PREFIX/GROUP/modulefiles GROUP
 ```
-Labels must be defined explicit in a `.modulerc` fileor in the system
-config file.
+Labels must be defined explicit in a `.modulerc` file or in the system
+configuration file.
 
 ### Module availability
 
@@ -80,7 +80,7 @@ everything must be `.modulerc` files, for example
 ```
 This approach makes automized changes to the configuration a bit more
 difficult. On the other hand, this significantly reduces the number of
-files and improves performace.
+files and improves performance.
 
 **ToDo:**
 
@@ -95,7 +95,7 @@ Life cycles are implemented in Pmodules and Modules differently.
 As already mentioned above, the life cycle of a module is managed in
 the module configuration file.
 
-In **Pmodules** there are so called release stages like 'unstable',
+**Pmodules** implements a life cycle via the release stages 'unstable',
 'stable' and 'deprecated'. By default only stable modules are
 available. Users can make unstable and deprecated modules available by
 running the command
@@ -122,9 +122,10 @@ module-hide --after datetime modulefile
 ```
 hides `modulefile` after a certain date and time. Both commands can be
 used in combination with the options `--(not-)user` and/or
-`--(not-)-group`.
+`--(not-)-group`. Hiding can be disabled by specifying the option
+`--all` in commands like `module avail` (if the hiding is 'soft').
 
-In Modules it is also possible to forbid modules with the command
+In Modules it is possible to forbid modules with the command
 ```
 module-forbid --before|--after datetime [--(not-)user user] [--(not-)group group] modulefile
 ```
@@ -182,3 +183,6 @@ Define in `siteconfig.tcl`. Longer term: add info to `module-help` text.
 ### Module hierarchy
 
 Hooks in `siteconfig.tcl`. 
+
+<!--  LocalWords:  Pmodules
+ -->
