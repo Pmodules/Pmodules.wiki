@@ -1,4 +1,4 @@
-# Pmodules vs Tcl Environment Modules
+## About Pmodules
 
 Pmodules is an environment module system based on the Tcl Environment Modules (Modules) version 3.2.10. When we started development, the further development of Modules had stalled and Lmod was not yet as widespread as it is today. We missed the following features in Modules at this time: 
 
@@ -10,6 +10,7 @@ Pmodules is an environment module system based on the Tcl Environment Modules (M
 * ...
 
 Many of these features are now implemented Modules - somethime in a slightly different way. In this document we summarize the features available in Pmodules which are not available or implemented differently in the current version of Modules.
+
 ## Features not available or implemented different
 
 ### Release cycle
