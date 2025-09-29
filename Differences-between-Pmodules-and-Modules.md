@@ -13,7 +13,7 @@ at this time:
 * printing an informational message when a module is loaded
 * ...
 
-Many of these features are now implemented Modules - somethime in a
+Many of these features are now implemented Modules - sometimes in a
 slightly different way. In this document we summarize the features
 available in Pmodules which are not available or implemented
 differently in the current version of Modules.
@@ -22,9 +22,8 @@ differently in the current version of Modules.
 
 ### Module groups and module names
 
-In **Pmodules** modules are organized in groups like `Tools`,
-`Programming`, `System` etc. Modules outside these groups are of
-course also supported, but certain features will not be available. The
+The modules provided centrally at PSI are organized into groups like `Tools`,
+`Programming`, `System`, `MX`, `EM` etc. Users can define their own groups in overlays or add a directory to `MODULEPATH` with `module use DIR`. The
 naming schema inside the groups is `NAME/VERSION`. The hierarchy on
 the filesystems is
 ```
@@ -54,33 +53,32 @@ modulepath-label $PREFIX/GROUP/modulefiles GROUP
 Labels must be defined explicit in a `.modulerc` file or in the system
 configuration file.
 
+**ToDo**
+
+Test whether labels can be used to get the same functionality.
+
 ### Module availability
 
 #### Module configuration files
 
-In **Pmodules** the availability of a module is defined in configuration
-files per version:
+Pmodules features YAML configuration files per module and version with the following naming convention:
 ```
 $PREFIX/GROUP/modulefiles/NAME/.config-VERSION
 ```
 Example:
 ```
-/opt/psi/Tools/modulefiles/git/.config-2.45.3
-/opt/psi/Tools/modulefiles/git/.config-2.46.4
 /opt/psi/Tools/modulefiles/git/.config-2.49.0
 ```
-The format of these files is YAML. The availability of a module can be
-defined in the configuration files. This includes life cycle
-management and availability based on hostname or operating system.
+In these configuration files the the availability of a module is defined. This includes life cycle management and availability based on hostname or operating system.
 
 **Modules** does not support configuration files per modules. Instead
 everything must be `.modulerc` files, for example
 ```
 /opt/psi/Tools/modulefiles/git/.modulerc
 ```
-This approach makes automized changes to the configuration a bit more
+This approach makes automated changes to the configuration a bit more
 difficult. On the other hand, this significantly reduces the number of
-files and improves performance.
+files and improves performance especially on network filesystems with higher latency or huger block sizes.
 
 **ToDo:**
 
@@ -123,7 +121,7 @@ module-hide --after datetime modulefile
 hides `modulefile` after a certain date and time. Both commands can be
 used in combination with the options `--(not-)user` and/or
 `--(not-)-group`. Hiding can be disabled by specifying the option
-`--all` in commands like `module avail` (if the hiding is 'soft').
+`--all` in commands like `module avail` (if the hiding is 'soft'). There is no equivalent to `module use unstable` and `module use deprecated` to make modules available which are hidden before or after a certain date.
 
 In Modules it is possible to forbid modules with the command
 ```
@@ -132,29 +130,58 @@ module-forbid --before|--after datetime [--(not-)user user] [--(not-)group group
 Nothing equivalent exists in Pmodules. In Pmodules the modulefile must
 be removed.
 
+**Proposal**
+
+A module with the release stage unstable is almost equivalent to a module that is hidden until a future date. A deprecated module corresponds to a module that becomes unavailable after a certain time. What’s still missing are equivalents for `module use unstable|deprecated` commands. This could be implemented by either overloading the use/unuse sub-commands, extending an existing command (which one?), or introducing a new command — perhaps something like module-unhide?
 
 #### Availability based on hostname or OS
 
-system: hostname or OS
+At PSI, modules are centrally provided for various systems, including beamline systems, local HPC clusters, and our HPC cluster at the Swiss Supercomputing Center (CSCS). We currently support RHEL 8 and 9 as well as SLES 15 on very inhomogeneous hardware. If possible, the modules are built to run on all platforms. Of course, this is not always possible. A module built on RHEL 8 might not run on RHEL 9 and modules for open-mpi or MPICH must be compiled with different option for our HPC systems. To solve this we implemented module availability based on operating system (Linux distribution) and hostname. 
 
+**Proposal**
 
+**Modules**: Implementation of a new procedure. Name? (`module-avail`?)
 
+**PSI**: Site specific procedure during a transition period?
 
 ### Module conflicts
+In Pmodules only conflicts declared by loading modules against loaded modules (through conflict) are handled. Loading a module with the same name as an already loaded module is always conflicting due to an implicit `module conflict NAME`.
+
+**Proposal** 
+
+**Modules**: No changes.
+
+**PSI**: use the conflict management of Modules.
 
 ### Module info messages
+Both module systems provide a mechanism to print (warning) messages. 
+
+**Proposal**
+
+**PSI**: use `module-warn` instead of the Pmodules mechanism.
+
+**Modules**: A version independent message would be nice to have. Example: the FLUKA module has to print a message with license information. This message is the same for all FLUKA modules.
 
 ### Module dependencies
+In Pmodules dependencies are defined in a file name `.dependencies` in the same directory as the installation path of the software. The original idea was to reuse the same modulefile for different versions by setting symbolic links.
+
+**Proposal**
+
+**Modules**: No changes.
+
+**PSI**: Add dependencies to the modulefile. In a transition period it might be required to implement a site specific Tcl procedure.
 
 ### Environment variables set by default
-
-**Pmodules**
-
 The following environent variables are set by default (no `setenv VAR VALUE` in the modulefile required):
 
 `$NAME_VERSION`, `$NAME_DIR`, `$NAME_HOME`, `$NAME_PREFIX`
 
-**Modules**
+**Proposal**
+
+**Modules**: No changes required but nice to have. Should be configurable system wide: enabled/disabled and list of variables to set.
+
+**PSI**: Implement as site specific feature.
+
 ### Path manipulations
 
 `PATH`
