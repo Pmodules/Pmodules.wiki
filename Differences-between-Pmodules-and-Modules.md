@@ -53,9 +53,9 @@ modulepath-label $PREFIX/GROUP/modulefiles GROUP
 Labels must be defined explicit in a `.modulerc` file or in the system
 configuration file.
 
-**ToDo**
+<ins>**ToDo**</ins>
 
-Test whether labels can be used to get the same functionality.
+**PSI:** Test whether labels can be used to get the same functionality.
 
 ### Module availability
 
@@ -63,13 +63,17 @@ Test whether labels can be used to get the same functionality.
 
 Pmodules features YAML configuration files per module and version with the following naming convention:
 ```
-$PREFIX/GROUP/modulefiles/NAME/.config-VERSION
+$PREFIX/GROUP/modulefiles/NAME/VERSION          1.)
+$PREFIX/GROUP/modulefiles/NAME/.config-VERSION  2.)
 ```
+1. ) A modulefile.
+2. ) Configuration file for this modulefile.
+
 Example:
 ```
 /opt/psi/Tools/modulefiles/git/.config-2.49.0
 ```
-In these configuration files the the availability of a module is defined. This includes life cycle management and availability based on hostname or operating system.
+In configuration files the the availability of a module is defined. This includes life cycle management and availability based on hostname or operating system.
 
 **Modules** does not support configuration files per modules. Instead
 everything must be `.modulerc` files, for example
@@ -80,11 +84,11 @@ This approach makes automated changes to the configuration a bit more
 difficult. On the other hand, this significantly reduces the number of
 files and improves performance especially on network filesystems with higher latency or huger block sizes.
 
-**ToDo:**
+<ins>**Proposal**</ins>
 
-Configuration files per module are a nice to have. For the module
-system at PSI we can use `.modulerc` files and change our build system
-accordingly. 
+**Modules:** Configuration files per module would nice to have. Maybe `.modulerc-VERSION`?
+
+** PSI:** Use `.modulerc` files.
 
 #### Life cycle
 
@@ -130,15 +134,17 @@ module-forbid --before|--after datetime [--(not-)user user] [--(not-)group group
 Nothing equivalent exists in Pmodules. In Pmodules the modulefile must
 be removed.
 
-**Proposal**
+<ins>**Proposal**</ins>
 
-A module with the release stage unstable is almost equivalent to a module that is hidden until a future date. A deprecated module corresponds to a module that becomes unavailable after a certain time. What’s still missing are equivalents for `module use unstable|deprecated` commands. This could be implemented by either overloading the use/unuse sub-commands, extending an existing command (which one?), or introducing a new command — perhaps something like module-unhide?
+**Modules:** A module with the release stage unstable is almost equivalent to a module that is hidden until a future date. A deprecated module corresponds to a module that becomes unavailable after a certain time. What’s still missing are equivalents for `module use unstable|deprecated` commands. This could be implemented by either overloading the use/unuse sub-commands, extending an existing command (which one?), or introducing a new command — perhaps something like `module-unhide`?
+
+**Pmodules:** Use a module rc file with the new command. Maybe: site specific procedure during a transition period.
 
 #### Availability based on hostname or OS
 
 At PSI, modules are centrally provided for various systems, including beamline systems, local HPC clusters, and our HPC cluster at the Swiss Supercomputing Center (CSCS). We currently support RHEL 8 and 9 as well as SLES 15 on very inhomogeneous hardware. If possible, the modules are built to run on all platforms. Of course, this is not always possible. A module built on RHEL 8 might not run on RHEL 9 and modules for open-mpi or MPICH must be compiled with different option for our HPC systems. To solve this we implemented module availability based on operating system (Linux distribution) and hostname. 
 
-**Proposal**
+<ins>**Proposal**</ins>
 
 **Modules**: Implementation of a new procedure. Name? (`module-avail`?)
 
@@ -149,67 +155,134 @@ In Pmodules only conflicts declared by loading modules against loaded modules (t
 
 **Proposal** 
 
-**Modules**: No changes.
+**Modules:** No changes.
 
-**PSI**: use the conflict management of Modules.
+**PSI:** use the conflict management of Modules.
 
 ### Module info messages
 Both module systems provide a mechanism to print (warning) messages. 
 
-**Proposal**
+<ins>**Proposal**</ins>
 
-**PSI**: use `module-warn` instead of the Pmodules mechanism.
+**PSI:** use `module-warn` in a `.modulerc` file.
 
-**Modules**: A version independent message would be nice to have. Example: the FLUKA module has to print a message with license information. This message is the same for all FLUKA modules.
+**Modules:** A version independent message would be nice to have. Example: the FLUKA module has to print a message with license information. This message is the same for all FLUKA modules.
 
 ### Module dependencies
 In Pmodules dependencies are defined in a file name `.dependencies` in the same directory as the installation path of the software. The original idea was to reuse the same modulefile for different versions by setting symbolic links.
 
-**Proposal**
+<ins>**Proposal**</ins>
 
-**Modules**: No changes.
+**Modules:** No changes.
 
-**PSI**: Add dependencies to the modulefile. In a transition period it might be required to implement a site specific Tcl procedure.
+**PSI:** Add dependencies to the modulefile. In a transition period it might be required to implement a site specific Tcl procedure.
 
 ### Environment variables set by default
 The following environent variables are set by default (no `setenv VAR VALUE` in the modulefile required):
 
 `$NAME_VERSION`, `$NAME_DIR`, `$NAME_HOME`, `$NAME_PREFIX`
 
-**Proposal**
+<ins>**Proposal**</ins>
 
-**Modules**: No changes required but nice to have. Should be configurable system wide: enabled/disabled and list of variables to set.
+**Modules:** No changes required but nice to have. Should be configurable system wide: enabled/disabled and list of variables to set. An exclude list is required. E.g. in Git `GIT_DIR` defines the root of a Git repository.
 
-**PSI**: Implement as site specific feature.
+**PSI:** Implement as site specific feature if not implemented in Modules.
+
+### Variables defined in modulefiles
+
+`P`, `V`, `V_MAJOR`, `V_MINOR`, `V_PATCHLVL`, `PREFIX`
+
+<ins>**Proposal**</ins>
+
+**Modules:** No changes required. Nice to have.
+
+**PSI:** Implement as site specific procedure.
 
 ### Path manipulations
 
-`PATH`
+Pmodules prepends directories to common paths automatic. `prepend-path` is not required for the following directories
 
-`C_INCLUDE_PATH`, `CPLUS_INCLUDE_PATH`
+| if exists                   | prepend to                              |
+| --------------------------- | --------------------------------------- |
+| `$PREFIX/bin`               | `PATH`                                  |
+| `$PREFIX/sbin`              | `PATH`                                  |
+| `$PREFIX/include`           | `C_INCLUDE_PATH`                        |
+| `$PREFIX/lib`               | `LIBRARY_PATH` and `LD_LIBRARY_PATH`    |
+| `$PREFIX/lib64`             | `LIBRARY_PATH` and `LD_LIBRARY_PATH`    |
+| `$PREFIX/share/man`         | `MANPATH`                               |
+| `$PREFIX/lib/pkgconfig`     | `PKG_CONFIG_PATH`                       |
+| `$PREFIX/share/pkgconfig`   | `PKG_CONFIG_PATH`                       |
+| `$PREFIX/lib/cmake`         | `CMAKE_MODULE_PATH`                     |
+| `$PREFIX/share/cmake`       | `CMAKE_MODULE_PATH`                     |
+| `$PREFIX/share/$NAME/cmake` | `CMAKE_MODULE_PATH`                     |
 
-`LIBRARY_PATH`, `LD_LIBRARY_PATH`
+<ins>**Proposal**</ins>
 
-`MANPATH`
+**Modules:** Implement as configurable option, which is by default disabled. In same cases a specific directory should not be prepended to a path variable. A typical exception is prepending   `$PREFIX/lib64` to `$LD_LIBRARY_PATH`. This requires the implementation of an exclude list, or more general exclude/include lists.
 
-`PKG_CONFIG_PATH`
-
-`CMAKE_MODULE_PATH`
-
-
-### Overlays
-
-### Lmod support
+**PSI:** If not implemented in Pmodules, this can be implemented as site specific procedure.
 
 ### Module help
 
-Procedures like `module-maintainer`, `module-url`, `module-url`
+Pmodules provides procedures to add a module maintainer, a module URL and a module license to the text passed to the `module-help` procedure. Example:\
+Git module file
+ ```
+module-whatis     "distributed version control system"
+module-url        "http://git-scm.com/"
+module-license	  "GNU GPL v2"
+module-maintainer "Achim Gsell <achim.gsell@psi.ch>"
 
-Define in `siteconfig.tcl`. Longer term: add info to `module-help` text.
+module-help	"
+Git is a free and open source distributed version control system
+designed to handle everything from small to very large projects
+with speed and efficiency.
+
+Git is easy to learn and has a tiny footprint with lightning fast
+performance. It outclasses SCM tools like Subversion, CVS, Perforce,
+and ClearCase with features like cheap local branching, convenient
+staging areas, and multiple workflows. 
+"
+```
+The help text for the Git module is displayed as follows:
+```
+----------- Module Specific Help for 'git/2.49.0' -----------------
+
+Version:    2.49.0
+Homepage:   http://git-scm.com/
+License:    GNU GPL v2
+Maintainer: Achim Gsell <achim.gsell@psi.ch>
+
+Git is a free and open source distributed version control system
+designed to handle everything from small to very large projects
+with speed and efficiency.
+
+Git is easy to learn and has a tiny footprint with lightning fast
+performance. It outclasses SCM tools like Subversion, CVS, Perforce,
+and ClearCase with features like cheap local branching, convenient
+staging areas, and multiple workflows.
+```
+
+<ins>**Proposal**</ins>
+
+**PSI:** Define in `siteconfig.tcl`. Longer term: add info to `module-help` text.
+
+**Modules:** No changes required.
 
 ### Module hierarchy
 
-Hooks in `siteconfig.tcl`. 
+Modules supports module hierarchies since version 5.6. 
+
+<ins>**Proposal**</ins>
+
+**PSI:** The PSI specific layout can be implemented with hooks defined in `siteconfig.tcl`.
+
+**Modules:** No changes required.
+
+### Overlays
+
+
+### Lmod support
+
 
 <!--  LocalWords:  Pmodules
  -->
