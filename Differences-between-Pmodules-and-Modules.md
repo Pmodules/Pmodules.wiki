@@ -282,7 +282,7 @@ Modules supports module hierarchies since version 5.6.
 
 A overlay in Pmodules is an additional modulepath that modifies the available modules underneath. A overlay can be used to add modules, replace existing modules and/or hide modules in the overlays underneath. Overlays are organised as stack. 
 
-Overlays are particularly useful in non-heterogeneous environments and a central distribution of modules. At PSI we provide a basic set of modules available for all supported Linux systems at PSI. This includes desktops, special systems at beamlines, Linux login clusters and HPC systems. The supported operating systems are RHEL8, RHEL9 and SLES 15.5 . The supported CPU architectures are x86_64 and aarch64 (NVIDIA Grace Hopper (GH)). On the HPC systems we have nodes with and without GPU (A100, GH and others).
+Overlays are particularly useful in non-heterogeneous environments and a central distribution of modules. At PSI we provide a basic set of modules available for all supported Linux systems at PSI. This includes desktops, special systems at beamlines, Linux login clusters and HPC systems. The supported operating systems are RHEL8, RHEL9 and SLES 15.5 . The supported CPU architectures are x86_64 and aarch64 (NVIDIA Grace Hopper (GH)). On the HPC systems we have nodes with and without GPU (A100, GH and others). 
 
 A set of "standard" overlays is defined system-wide, but each user can define his/her one overlays in addition. System wide overlays are defined in a single configuration file. Users can define their own overlays in a configuration file in their home directory.  On each system a default set of overlays, which are loaded during login, can (and should) be defined in a shell profile. 
 
@@ -295,11 +295,12 @@ The main reason for these restrictions is to keep the implementation simple.
 
 The overlay implementation supports three modes which are explained in the next sections.
 
-**Default mode**
+**Default mode**\
+In Pmodules modules are organised in groups and each group has a name/label. In the simple case a group label corresponding to a single directory in `MODULEPATH`.
 
-**Hiding mode**
+**Hiding mode**\
 
-**Group shadowing mode**
+**Group shadowing mode**\
 
 <!---
 On HPC system you usually have software like Cryosprac, Alphafold and ANSYS with a high hardware requirements and optimized for high performance computing. These modules should be only available on system which fulfill the hardware and software requiremets - i.e. on a HPC system. It makes sense to make these modules available only on these systems. This can be achieved with an overlay. An alternative solution would be using a group/label. One advantage of an overlay is that the modules are added to an existing group/label, which is in many cases more user friendly.
