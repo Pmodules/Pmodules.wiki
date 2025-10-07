@@ -280,11 +280,17 @@ Modules supports module hierarchies since version 5.6.
 
 ### Overlays
 
-A overlay in Pmodules is an additional modulepath that modifies the available modules underneath. A overlay can be used to add modules, replace existing modules and/or hide modules in the overlays underneath. Overlays are organised as stack. 
+A overlay in Pmodules is an additional modulepath that modifies the available modules underneath. A overlay can be used to add modules, replace existing modules and/or hide modules in the overlays underneath. Overlays are organised as stack. In Pmodules modules are organised in groups. Each group has a label and is mapped to a certain directory in `MODULEPATH`. With overlays this mapping is not one-to-one and multiple directories are mapped to the same label. Example:
+
+`/opt/psi/Tools/modulefiles` is a directory in the "base" overlay and `/opt/psi/overlays/Alps/Tools/modulefile` is a directory in the "Alps" overlay. Both directories are mapped to the label "Tools". Both directories are in `MODULEPATH` if the overlay "Alps" is used. In the following example we have the two groups "Tools" and "Programming":
+```
+$ echo $MODULEPATH
+/opt/psi/overlays/Alps/Tools/modulefiles:/opt/psi/overlays/Alps/Programming/modulefiles:/opt/psi/Tools/modulefiles:/opt/psi/Programming/modulefiles
+```
 
 Overlays are particularly useful in non-heterogeneous environments and a central distribution of modules. At PSI we provide a basic set of modules available for all supported Linux systems at PSI. This includes desktops, special systems at beamlines, Linux login clusters and HPC systems. The supported operating systems are RHEL8, RHEL9 and SLES 15.5 . The supported CPU architectures are x86_64 and aarch64 (NVIDIA Grace Hopper (GH)). On the HPC systems we have nodes with and without GPU (A100, GH and others). 
 
-A set of "standard" overlays is defined system-wide, but each user can define his/her one overlays in addition. System wide overlays are defined in a single configuration file. Users can define their own overlays in a configuration file in their home directory.  On each system a default set of overlays, which are loaded during login, can (and should) be defined in a shell profile. 
+A set of "standard" overlays is defined system-wide, but each user can define his/her one overlays in addition. System wide overlays are defined in a single configuration file. Users can define own overlays in a configuration file in their home directory. Overlays can be loaded in system-wide shell profiles.
 
 Overlays are subject to the following restrictions:
 
@@ -296,7 +302,6 @@ The main reason for these restrictions is to keep the implementation simple.
 The overlay implementation supports three modes which are explained in the next sections.
 
 **Default mode**\
-In Pmodules modules are organised in groups and each group has a name/label. In the simple case a group label corresponding to a single directory in `MODULEPATH`.
 
 **Hiding mode**\
 
