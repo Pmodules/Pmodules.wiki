@@ -88,7 +88,7 @@ files and improves performance especially on network filesystems with higher lat
 
 **Modules:** Configuration files per module would nice to have. Maybe `.modulerc-VERSION`?
 
-** PSI:** Use `.modulerc` files.
+**PSI:** Use `.modulerc` files.
 
 #### Life cycle
 
@@ -280,7 +280,7 @@ Modules supports module hierarchies since version 5.6.
 
 ### Overlays
 
-A overlay in Pmodules is an additional modulepath that modifies the available modules underneath. A overlay can be used to add modules, replace existing modules and/or hide modules in the overlays underneath. Overlays are organised as stack. In Pmodules modules are organised in groups. Each group has a label and is mapped to a certain directory in `MODULEPATH`. With overlays this mapping is not one-to-one and multiple directories are mapped to the same label. Example:
+A overlay in Pmodules is an additional modulepath that modifies the available modules underneath. A overlay can be used to add modules, replace existing modules and/or hide modules in the overlays underneath. Overlays are organized as stack. In Pmodules modules are organized in groups. Each group has a label and is mapped to a certain directory in `MODULEPATH`. With overlays this mapping is not one-to-one and multiple directories are mapped to the same label. Example:
 
 `/opt/psi/Tools/modulefiles` is a directory in the "base" overlay and `/opt/psi/overlays/Alps/Tools/modulefile` is a directory in the "Alps" overlay. Both directories are mapped to the label "Tools". Both directories are in `MODULEPATH` if the overlay "Alps" is used. In the following example we have the two groups "Tools" and "Programming":
 ```
@@ -288,47 +288,37 @@ $ echo $MODULEPATH
 /opt/psi/overlays/Alps/Tools/modulefiles:/opt/psi/overlays/Alps/Programming/modulefiles:/opt/psi/Tools/modulefiles:/opt/psi/Programming/modulefiles
 ```
 
-Overlays are particularly useful in non-heterogeneous environments and a central distribution of modules. At PSI we provide a basic set of modules available for all supported Linux systems at PSI. This includes desktops, special systems at beamlines, Linux login clusters and HPC systems. The supported operating systems are RHEL8, RHEL9 and SLES 15.5 . The supported CPU architectures are x86_64 and aarch64 (NVIDIA Grace Hopper (GH)). On the HPC systems we have nodes with and without GPU (A100, GH and others). With overlays we are able to adapt the available modules based on the system hardware and Linux distribution. For example, it does not make sense to have software which requires a GPU available on systems without a GPU.
+Overlays are particularly useful in non-heterogeneous environments and a central distribution of modules. At PSI we provide a basic set of modules available for all supported Linux systems at PSI. This includes desktops, special systems at beam-lines, Linux login clusters and HPC systems. The supported operating systems are RHEL8, RHEL9 and SLES 15.5 . The supported CPU architectures are x86_64 and aarch64 (NVIDIA Grace Hopper (GH)). On the HPC systems we have nodes with and without GPU (A100, GH and others). With overlays we are able to adapt the available modules based on the system hardware and Linux distribution. For example, it does not make sense to have software which requires a GPU available on systems without a GPU.
 
 A set of "standard" overlays is defined system-wide, but each user can define his/her one overlays in addition. System wide overlays are defined in a single configuration file. Users can define own overlays in a configuration file in their home directory. Overlays can be loaded in system-wide shell profiles.
 
 Overlays are subject to the following restrictions:
 
-* Loaded overlays are organised as stack. So overlays can only be added on to of the other overlays and only the overlay on top of the stack can be removed. 
+* Loaded overlays are organized as stack. So overlays can only be added on to of the other overlays and only the overlay on top of the stack can be removed. 
 * Overlays must be loaded before any module
 
 The main reason for these restrictions is to keep the implementation simple.
 
 The overlay implementation supports three modes which are explained in the next sections.
 
-**Default mode**\
+**Default mode**  
+In the default mode modules in the same group are merged. If a module with the same name and version exist in two ore more overlays, only the module in the highest overlay is available. The other modules with the same name/version are hidden. The main use case for overlays with this mode is to provide additional modules on dedicated systems.
 
-**Hiding mode**\
+**Hiding mode**  
+In hiding mode a module hides all modules with the same name in lower overlays. Overlays with this mode can be used to provide software with certain feature enabled, for example GPU enabled software (not all software compiled with GPU support are running on systems without GPU).
 
-**Group shadowing mode**\
+Example:  
+On our main HPC system we cannot use the same MPICH binaries on CPU only systems and systems with GPU. In the base overlay we have the MPICH modules without GPU support. The GPU enabled MPICH modules are provided via an overlay. All MPICH modules in the base overlay are hidden by this overlay. This allows us to ensure that only GPU enable MPICH modules are available on GPU nodes.
 
-<!---
-
-
-add additinal modules on certain systems
-make modules available on certain nodes/systems only with seemless integration into groups and hierarchy
-overriding/shadowing modules with same names
-
-It is possible to provide the same software with same module name and version in different overlays.
-
-optimization for different microarchitectures
-support for new OS versions/other Linux distributions (@PSI: RHEL7, RHEl8, SLES15)
-software compiled with different features enabled. Examples:
-cluster with inhomogenous nodes (CPU only vs CPU+GPU), modules can be provided with same name and path.
-MPI compiled with different interconnect fabrics
-examples: openmpi, mpich, gcc
-excluding/hiding modules
-
-hide modues which doesn't work on this system (e.g.: compiled on an old Linux distribution and not running on the new)
--->
+**Group shadowing mode**  
+In group shadowing mode whole groups can be shadowed by on overlay. If this mode is set and the overlay has the group `Foo`, all modules in this group in lower overlays are hidden after loading the overlay.
 
 ### Lmod support
+In Pmodules a basic support for loading Lua modules (Lmod) is implemented. The implementation is pretty simple: for modules written in Lua Lmod is called. If you load Lua and Tcl modules with the same call, the Lmod output is added to the output.
 
+Restrictions:
+* Mixing hierarchies for Lmod and Pmodules is not tested.
+* ...
 
 <!--  LocalWords:  Pmodules
  -->
