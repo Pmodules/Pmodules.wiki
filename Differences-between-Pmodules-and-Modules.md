@@ -288,7 +288,7 @@ $ echo $MODULEPATH
 /opt/psi/overlays/Alps/Tools/modulefiles:/opt/psi/overlays/Alps/Programming/modulefiles:/opt/psi/Tools/modulefiles:/opt/psi/Programming/modulefiles
 ```
 
-Overlays are particularly useful in non-heterogeneous environments and a central distribution of modules. At PSI we provide a basic set of modules available for all supported Linux systems at PSI. This includes desktops, special systems at beamlines, Linux login clusters and HPC systems. The supported operating systems are RHEL8, RHEL9 and SLES 15.5 . The supported CPU architectures are x86_64 and aarch64 (NVIDIA Grace Hopper (GH)). On the HPC systems we have nodes with and without GPU (A100, GH and others). 
+Overlays are particularly useful in non-heterogeneous environments and a central distribution of modules. At PSI we provide a basic set of modules available for all supported Linux systems at PSI. This includes desktops, special systems at beamlines, Linux login clusters and HPC systems. The supported operating systems are RHEL8, RHEL9 and SLES 15.5 . The supported CPU architectures are x86_64 and aarch64 (NVIDIA Grace Hopper (GH)). On the HPC systems we have nodes with and without GPU (A100, GH and others). With overlays we are able to adapt the available modules based on the system hardware and Linux distribution. For example, it does not make sense to have software which requires a GPU available on systems without a GPU.
 
 A set of "standard" overlays is defined system-wide, but each user can define his/her one overlays in addition. System wide overlays are defined in a single configuration file. Users can define own overlays in a configuration file in their home directory. Overlays can be loaded in system-wide shell profiles.
 
@@ -308,7 +308,7 @@ The overlay implementation supports three modes which are explained in the next 
 **Group shadowing mode**\
 
 <!---
-On HPC system you usually have software like Cryosprac, Alphafold and ANSYS with a high hardware requirements and optimized for high performance computing. These modules should be only available on system which fulfill the hardware and software requiremets - i.e. on a HPC system. It makes sense to make these modules available only on these systems. This can be achieved with an overlay. An alternative solution would be using a group/label. One advantage of an overlay is that the modules are added to an existing group/label, which is in many cases more user friendly.
+
 
 add additinal modules on certain systems
 make modules available on certain nodes/systems only with seemless integration into groups and hierarchy
