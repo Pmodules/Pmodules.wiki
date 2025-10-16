@@ -277,8 +277,10 @@ staging areas, and multiple workflows.
 ```
 
 <ins>**ToDo**</ins>  
-- **Pmodules/PSI:** Define this in `siteconfig.tcl`. Longer term: include this metadata in the `module-help` text itself.
-- **Modules:** No changes required.
+- **Pmodules/PSI:**  
+Define this in `siteconfig.tcl`. Longer term: include this metadata in the `module-help` text itself.
+- **Modules:**  
+No changes required.
 
 ---
 
