@@ -50,8 +50,10 @@ Labels must be defined explicit in a `.modulerc` file or the system
 configuration file.
 
 <ins>**ToDo**</ins>  
-- **Pmodules/PSI:** Test whether labels can be used to get the same functionality.
-- **Modules**: maybe nothing
+- **Pmodules/PSI:**  
+Set labels in a `.modulerc` (or system config?) file.
+- **Modules**:  
+Test whether labels can be used to get the same functionality. Fix if not.
 
 ---
 
@@ -81,8 +83,10 @@ everything in `.modulerc` files, for example:
 This approach can make automated configuration changes more difficult; however, it reduces the number of files and can improve performance—especially on network filesystems with higher latency or larger block sizes.
 
 <ins>**ToDo**</ins>  
-- **Modules:** Configuration files per module and version (`.modulerc-VERSION`?) would nice to have.
-- **Pmodules/PSI:** Use `.modulerc` files.
+- **Modules:**  
+Configuration files per module and version (`.modulerc-VERSION`?) would nice to have.
+- **Pmodules/PSI:**  
+Use `.modulerc` files.
 
 ---
 
@@ -134,8 +138,10 @@ At PSI, we provide modules centrally across diverse systems (beamline systems, l
 To address this, Pmodules implements **availability rules based on OS** (Linux distribution) **and hostname**.
 
 <ins>**ToDo**</ins>  
-- **Modules:** Consider introducing a procedure to manage availability by host/OS (name TBD, e.g., `module-avail`?).
-- **Pmodules/PSI:** Implement a site-specific procedure during the transition period.
+- **Modules:**  
+Consider introducing a procedure to manage availability by host/OS (name TBD, e.g., `module-avail`, `module-avail-on`, `module-system`?).
+- **Pmodules/PSI:**  
+Implement a site-specific procedure during the transition period.
 
 ---
 
@@ -143,8 +149,10 @@ To address this, Pmodules implements **availability rules based on OS** (Linux d
 In Pmodules loading a module with the same name as an already loaded module always conflicts due to an implicit `module conflict NAME`. 
 
 **<ins>ToDo</ins>**  
-- **Modules:** No changes.
-- **Pmodules/PSI:** Use Modules’ conflict management.
+- **Modules:**  
+No changes required.
+- **Pmodules/PSI:**  
+Use Modules’ conflict management.
 
 ---
 
@@ -152,8 +160,10 @@ In Pmodules loading a module with the same name as an already loaded module alwa
 Both module systems provide mechanisms to print informational or warning messages.
 
 <ins>**ToDo**</ins>  
-- **Modules:** A **version-independent** message would be useful. Example: the FLUKA module must display license information identical across all versions.
-- **Pmodules/PSI:** Use `module-warn` in a `.modulerc` file.
+- **Modules:**  
+A **version-independent** message would be useful. Example: the FLUKA module must display license information identical across all versions.
+- **Pmodules/PSI:**  
+Use `module-warn` in a `.modulerc` file.
 
 ---
 
@@ -161,8 +171,10 @@ Both module systems provide mechanisms to print informational or warning message
 In Pmodules, dependencies are declared in a file named `.dependencies` located alongside the software installation path. The original idea was to reuse the same modulefile across versions by using symbolic links and keep differences in version specific (configuration) files.
 
 <ins>**ToDo**</ins>  
-- **Modules:** No changes.
-- **Pmodules/PSI:** Add dependencies directly to the modulefile. During a transition, a site-specific Tcl procedure may be needed.
+- **Modules:**  
+No changes required.
+- **Pmodules/PSI:**  
+Add dependencies directly to the modulefile. During a transition, a site-specific Tcl procedure may be needed.
 
 ---
 
@@ -175,12 +187,13 @@ Pmodules sets the following environment variables automatically (no `setenv VAR 
 - `$NAME_PREFIX`
 
 <ins>**ToDo**</ins>
-- **Modules:** No changes required, but this would be nice to have as a **system-wide configurable** feature:
+- **Modules:**  
+No changes required, but this would be nice to have as a **system-wide configurable** feature:
   - Enable/disable toggle,
   - Configurable list of variables to set,
   - An **exclude list** (e.g., in Git, `GIT_DIR` defines a repository root and must not be set).
-
-- **PSI:** Implement as a site-specific feature if Modules does not provide it.
+- **PSI:**  
+Implement as a site-specific feature if Modules does not provide it.
 
 ---
 
@@ -192,8 +205,10 @@ Pmodules provides the following convenience variables in modulefiles:
 - `PREFIX`: installation prefix of module
 
 <ins>**ToDo**</ins>  
-- **Modules:** No changes required. But this would be nice to have as a **system-wide configurable** feature.
-- **PSI:** Implement as site specific procedure if not implemented in Modules.
+- **Modules:**  
+No changes required. But this would be nice to have as a **system-wide configurable** feature.
+- **PSI:**  
+Implement as site specific procedure if not implemented in Modules.
 
 ### Path manipulations
 Pmodules automatically prepends well-known directories to common path variables; `prepend-path` is not required for these:
@@ -213,8 +228,10 @@ Pmodules automatically prepends well-known directories to common path variables;
 | `$PREFIX/share/$NAME/cmake` | `CMAKE_MODULE_PATH`                     |
 
 <ins>**ToDo**</ins>  
-- **Modules:** Implement as configurable option, which is by default disabled. It must be possible to disable this for certain path variables per module. Implement **exclude/include lists** for fine-grained control.
-- **Pmodules/PSI:** If not implemented in Modules, site-specific procedures can be implemented.
+- **Modules:**  
+Implement as configurable option, which is by default disabled. It must be possible to disable this for certain path variables per module. Implement **exclude/include lists** for fine-grained control.
+- **Pmodules/PSI:**  
+If not implemented in Modules, site-specific procedures can be implemented.
 
 ---
 
@@ -269,8 +286,10 @@ staging areas, and multiple workflows.
 Modules supports module hierarchies since version 5.6. 
 
 <ins>**Proposal**</ins>  
-- **Pmodules/PSI:** The PSI-specific layout can be implemented with hooks defined in `siteconfig.tcl`.
-- **Modules:** No changes required.
+- **Pmodules/PSI:**  
+The PSI-specific layout can be implemented with hooks defined in `siteconfig.tcl`.
+- **Modules:**  
+No changes required.
 
 ---
 
@@ -311,8 +330,10 @@ In Pmodules each directory in `MODULEPATH` is mapped to a label (the name of the
 - Both map to label `Tools`. If the “Alps” overlay is active, both directories appear in `MODULEPATH`.
 
 <ins>**ToDo**</ins>  
-- **Pmodules/PSI:** No changes.
-- **Modules:** Must be implemented.
+- **Pmodules/PSI:**  
+No changes required.
+- **Modules:**  
+Must be implemented.
 
 ---
 
@@ -325,8 +346,10 @@ Pmodules includes basic support for loading **Lua** modules (Lmod). The implemen
 - …
 
 <ins>**ToDo**</ins>  
-- **Pmodules/PSI:** No changes.
-- **Modules:** Must be implemented.
+- **Pmodules/PSI:**  
+No changes required.
+- **Modules:**  
+Must be implemented.
 
 ---
 
