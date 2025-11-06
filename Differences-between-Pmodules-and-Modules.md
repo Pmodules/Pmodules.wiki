@@ -49,11 +49,29 @@ modulepath-label $PREFIX/GROUP/modulefiles GROUP
 Labels must be defined explicit in a `.modulerc` file or the system
 configuration file.
 
-<ins>**ToDo**</ins>  
-- **Pmodules/PSI:**  
-Set labels in a `.modulerc` (or system config?) file.
-- **Modules**:  
-Test whether labels can be used to get the same functionality. Fix if not.
+<ins>**Proposed changes**</ins>  
+**Pmodules/PSI:**  
+Configure labels in an extra site config file `$INSTALL_ROOT/etc/siteconfig-psi.tcl`.
+
+**Modules:**  
+It should be possible to use labels instead of the directory in `module use`.
+
+`module use` (without argument) should show labels.
+
+`module use` should show unused labels.
+
+For example:  
+```
+module use --show-labels
+Search path for module files (in search order):
+  /opt/psi/Programming/modulefiles (Programming)
+  /opt/psi/Tools/modulefiles (Tools)
+  /opt/psi/MX/modulefiles (MX)
+  /opt/psi/EM/modulefiles (EM)
+
+Not used:
+  /opt/psi/Libraries/modulefiles (Libraries)
+```
 
 ---
 
@@ -82,11 +100,19 @@ everything in `.modulerc` files, for example:
 ```
 This approach can make automated configuration changes more difficult; however, it reduces the number of files and can improve performance—especially on network filesystems with higher latency or larger block sizes.
 
-<ins>**ToDo**</ins>  
-- **Modules:**  
-Configuration files per module and version (`.modulerc-VERSION`?) would nice to have.
-- **Pmodules/PSI:**  
-Use `.modulerc` files.
+<ins>**Proposed changes**</ins>  
+**Pmodules/PSI:**  
+Use a `.modulerc` file per directory in `$MODULEPATH`.
+
+Comment from Xavier:
+> `.modulerc` file may also contain code that reads a central registry
+file holding all the configuration for all versions, then renders
+modulerc commands based on the retrieved configurations.
+
+ToDo: Best way to manage these files?
+
+**Modules:**  
+No changes required.
 
 ---
 
@@ -94,7 +120,7 @@ Use `.modulerc` files.
 
 Pmodules and Modules implement life cycles differently. In Pmodules, life-cycle state is managed in the **module configuration file**.
 
-- **Pmodules** supports the release stages **unstable**, **stable**, and **deprecated**.
+**Pmodules** supports the release stages **unstable**, **stable**, and **deprecated**.
   - By default, only **stable** modules are visible.
   - Users can opt in to **unstable** and **deprecated** modules with:
     ```
@@ -104,30 +130,44 @@ Pmodules and Modules implement life cycles differently. In Pmodules, life-cycle 
   - **Stable**: never changed.
   - **Deprecated**: discouraged for use and may be removed without further notice.
 
-- **Modules** uses **dates** rather than named stages. You can hide a modulefile before or after a specified date/time:
+**Modules** uses **dates** rather than named stages. You can hide a modulefile before or after a specified date/time:
   ```
   module-hide --before datetime modulefile
   module-hide --after  datetime modulefile
   ```
-  These can be combined with `--(not-)user` and/or `--(not-)group`. If the hiding is *soft*, users can override it by passing `--all` to commands like `module avail`. There is no equivalent to `module use unstable` or `module use deprecated` to selectively reveal date-hidden modules.
+  This can be combined with `--(not-)user` and/or `--(not-)group`. If the hiding is *soft*, users can override it by passing `--all` to commands like `module avail`. There is no equivalent to `module use unstable` or `module use deprecated` to selectively reveal date-hidden modules.
 
 Modules can also **forbid** modules:
 ```
 module-forbid --before|--after datetime [--(not-)user user] [--(not-)group group] modulefile
 ```
-Nothing equivalent exists in Pmodules. In Pmodules the modulefile must
-be removed.
 
-<ins>**ToDo**</ins>  
-- **Modules:**
-  - An **unstable** stage is roughly equivalent to a module hidden until a future date.
-  - A **deprecated** stage roughly corresponds to a module that becomes unavailable after a certain date.
-  - What’s missing is an equivalent to `module use unstable|deprecated` to expose these on demand. Consider:
-    - Overloading `use/unuse`,
-    - Extending an existing subcommand, or
-    - Introducing a new subcommand (e.g., `module unhide`).
-- **Pmodules/PSI:**
-  - Use a `.modulerc` files tied to the new command during a transition period (site-specific procedure).
+The Pmodules release stage **unstable** is roughly equivalent to a module hidden until a future date and **deprecated** roughly corresponds to a module that becomes unavailable after a certain date.
+
+<ins>**Proposed changes**</ins>  
+**Modules:**
+The following solutions are possible:  
+
+<ins>Use hide/forbid</ins>
+What is missing is a way to unveil modules which are hidden before or after a certain date.
+
+A new config option `???` may be added to unveil either 'unstable' or 'deprecated' modules.
+
+<ins>Use tags</ins>  
+In addition to hide and forbid, it is also possible to tag
+modulefiles. To keep things generic, "unstable" and "deprecated" may
+be tags applied to modulefiles.
+
+What is missing is a way to say that such tag is hidden and the
+ability to unveil them but not all the hidden modules.
+
+A new config option "avail_hide_tagged" may be added to list all tag
+that should be hidden on a "module avail". This config option value
+may be changed by user if they want to see the modules holding these
+specific tags.
+
+**Pmodules/PSI:**
+Use a `.modulerc` file to set the release stage - either via hid/forbid or tags. To ensure that users at PSI can continue to use the familiar command `module use RELEASE_STAGE` the `use` sub-command can be implemented as a wrapper in the site config file.
 
 ---
 
