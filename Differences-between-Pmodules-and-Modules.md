@@ -145,10 +145,10 @@ module-forbid --before|--after datetime [--(not-)user user] [--(not-)group group
 The Pmodules release stage **unstable** is roughly equivalent to a module hidden until a future date and **deprecated** roughly corresponds to a module that becomes unavailable after a certain date.
 
 <ins>**Proposed changes**</ins>  
-**Modules:**
+**Modules:**  
 The following solutions are possible:  
 
-<ins>Use hide/forbid</ins>
+<ins>Use hide/forbid</ins>  
 What is missing is a way to unveil modules which are hidden before or after a certain date.
 
 A new config option `???` may be added to unveil either 'unstable' or 'deprecated' modules.
