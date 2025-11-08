@@ -183,6 +183,11 @@ Consider introducing a procedure to manage availability by host/OS (name TBD, e.
 - **Pmodules/PSI:**  
 Implement a site-specific procedure during the transition period.
 
+Comment from Xavier (2025-11-01):
+> Here I would like to challenge if the following existing approaches can already cover these needs:
+> * having specific-modulepaths for the system that only contains the modulefiles compatible with it
+> * using "module-virtual" to spawn the modulefile in the modulepath only if the current system is compatible with it
+
 ---
 
 ### Module conflicts
@@ -204,6 +209,9 @@ Both module systems provide mechanisms to print informational or warning message
 A **version-independent** message would be useful. Example: the FLUKA module must display license information identical across all versions.
 - **Pmodules/PSI:**  
 Use `module-warn` in a `.modulerc` file.
+
+Comment from Xavier (2025-11-01):
+> `module-warn` may already target the generic module name to apply message to any version of this module. Is there something more expected?
 
 ---
 
