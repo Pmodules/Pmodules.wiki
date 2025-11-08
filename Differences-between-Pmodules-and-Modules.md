@@ -104,7 +104,7 @@ This approach can make automated configuration changes more difficult; however, 
 **Pmodules/PSI:**  
 Use a `.modulerc` file per directory in `$MODULEPATH`.
 
-Comment from Xavier:
+Comment from Xavier (2025-11-01):
 > `.modulerc` file may also contain code that reads a central registry
 file holding all the configuration for all versions, then renders
 modulerc commands based on the retrieved configurations.
