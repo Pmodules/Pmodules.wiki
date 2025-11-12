@@ -1,4 +1,4 @@
-## About Pmodules
+# About Pmodules
 
 **Pmodules** is an environment module system based on the Tcl **Environment Modules** (hereafter **Modules**) version 3.2.10. When Pmodules development began, Modules’ development had slowed and **Lmod** was not yet as widely adopted as it is today. At that time, we were missing several features in Modules, including:
 
@@ -14,9 +14,9 @@ slightly different way.  This document summarizes the features that Pmodules pro
 
 ---
 
-## Features not available or implemented different
+# Features not available or implemented different
 
-### Module groups and module names
+## Module groups and module names
 
 At PSI modules are provided centrally and organized into groups like `Tools`,
 `Programming`, `System`, `MX`, `EM` etc. Users can define their own groups in overlays or add a directory to `MODULEPATH` with `module use DIR`. The
@@ -75,9 +75,27 @@ Not used:
 
 ---
 
-### Module availability
+## Label/group name in load sub-command
 
-#### Module configuration files
+In the Pmodules `load` sub-command a group name can be used as prefix to a module name. For example:
+```
+module load System:patchelf
+```
+this is a equivalent to
+```
+module use System
+module load patchily
+```
+
+<ins>**Proposed changes**</ins>  
+**Pmodules/PSI:**
+None.  
+**Modules**
+Nice to have.
+
+## Module availability
+
+### Module configuration files
 
 Pmodules supports per-module, per-version YAML configuration files with the following naming convention:
 ```
@@ -116,7 +134,7 @@ No changes required.
 
 ---
 
-#### Life cycle
+### Life cycle
 
 Pmodules and Modules implement life cycles differently. In Pmodules, life-cycle state is managed in the **module configuration file**.
 
@@ -141,7 +159,6 @@ Modules can also **forbid** modules:
 ```
 module-forbid --before|--after datetime [--(not-)user user] [--(not-)group group] modulefile
 ```
-
 The Pmodules release stage **unstable** is roughly equivalent to a module hidden until a future date and **deprecated** roughly corresponds to a module that becomes unavailable after a certain date.
 
 <ins>**Proposed changes**</ins>  
@@ -166,12 +183,14 @@ that should be hidden on a "module avail". This config option value
 may be changed by user if they want to see the modules holding these
 specific tags.
 
+[AG] Using tags might be the better and more generic solution. 
+
 **Pmodules/PSI:**
 Use a `.modulerc` file to set the release stage - either via hid/forbid or tags. To ensure that users at PSI can continue to use the familiar command `module use RELEASE_STAGE` the `use` sub-command can be implemented as a wrapper in the site config file.
 
 ---
 
-#### Availability based on hostname or OS
+### Availability based on hostname or OS
 
 At PSI, we provide modules centrally across diverse systems (beamline systems, local HPC clusters, and the CSCS HPC cluster). We currently support RHEL 8/9 and SLES 15 on heterogeneous hardware. Whenever possible, modules are built to run across platforms, but not all software can be universally compatible (e.g., RHEL 8 builds might not run on RHEL 9; MPI stacks for OpenMPI/MPICH require different builds for specific HPC systems).
 
@@ -190,7 +209,7 @@ Comment from Xavier (2025-11-01):
 
 ---
 
-### Module conflicts
+## Module conflicts
 In Pmodules loading a module with the same name as an already loaded module always conflicts due to an implicit `module conflict NAME`. 
 
 **<ins>ToDo</ins>**  
@@ -201,7 +220,7 @@ Use Modules’ conflict management.
 
 ---
 
-### Module info messages
+## Module info messages
 Both module systems provide mechanisms to print informational or warning messages.
 
 <ins>**ToDo**</ins>  
@@ -215,7 +234,7 @@ Comment from Xavier (2025-11-01):
 
 ---
 
-### Module dependencies
+## Module dependencies
 In Pmodules, dependencies are declared in a file named `.dependencies` located alongside the software installation path. The original idea was to reuse the same modulefile across versions by using symbolic links and keep differences in version specific (configuration) files.
 
 <ins>**ToDo**</ins>  
@@ -226,7 +245,7 @@ Add dependencies directly to the modulefile. During a transition, a site-specifi
 
 ---
 
-### Environment variables set by default
+## Environment variables set by default
 Pmodules sets the following environment variables automatically (no `setenv VAR VALUE` needed in the modulefile):
 
 - `$NAME_VERSION`
@@ -245,7 +264,7 @@ Implement as a site-specific feature if Modules does not provide it.
 
 ---
 
-### Pre-defined variables available in modulefiles
+## Pre-defined variables available in modulefiles
 Pmodules provides the following convenience variables in modulefiles:
 
 - `P`, `V`: name and full version
@@ -258,7 +277,7 @@ No changes required. But this would be nice to have as a **system-wide configura
 - **PSI:**  
 Implement as site specific procedure if not implemented in Modules.
 
-### Path manipulations
+## Path manipulations
 Pmodules automatically prepends well-known directories to common path variables; `prepend-path` is not required for these:
 
 | if exists                   | prepend to                              |
@@ -283,7 +302,7 @@ If not implemented in Modules, site-specific procedures can be implemented.
 
 ---
 
-### Module help
+## Module help
 Pmodules provides procedures to attach a maintainer, URL, and license to the text passed to `module-help`.
 
 **Example (Git modulefile):**
@@ -332,7 +351,7 @@ No changes required.
 
 ---
 
-### Module hierarchy
+## Module hierarchy
 Modules supports module hierarchies since version 5.6. 
 
 <ins>**Proposal**</ins>  
@@ -343,7 +362,7 @@ No changes required.
 
 ---
 
-### Overlays
+## Overlays
 **Overlay** can be used to add modules, replace existing modules and/or hide modules in lower overlays. Overlays are organized as a **stack**.
 
 Overlays are particularly useful in **heterogeneous** environments with centralized module distribution. At PSI we provide a basic set of modules across desktops, beamline systems, login clusters, and HPC systems. Supported OSes are RHEL 8, RHEL 9, and SLES 15.5; supported architectures include `x86_64` and `aarch64` (NVIDIA Grace Hopper (GH)). On HPC systems, nodes may have different accelerators (A100, GH, others). Overlays let us adapt module availability to hardware and distribution—for example, it does not make sense to expose GPU-dependent software on systems without a GPU.
@@ -387,7 +406,7 @@ Must be implemented.
 
 ---
 
-### Lmod support
+## Lmod support
 Pmodules includes basic support for loading **Lua** modules (Lmod). The implementation is straightforward: when encountering a Lua module, Pmodules invokes Lmod. If a user loads Lua and Tcl modules together, the Lmod output is added to the overall output.
 
 **Restrictions**
