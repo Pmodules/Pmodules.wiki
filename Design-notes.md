@@ -1,1 +1,1 @@
-# Design notes ToC
+# ToC
