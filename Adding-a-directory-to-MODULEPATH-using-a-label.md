@@ -8,11 +8,18 @@ From the user's perspective, it would be helpful if labels could also be used to
 
 In the procedure `runModuleUse` check whether the given argument is a label. If yes, replace it with the corresponding directory defined with `modulepath-label`. Sample code:
 ```
+set n 0
+set path {}
 foreach {dir label} [array get ::g_modulepathLabel] {
    if {$arg eq $label} {
-      set arg $dir
-      break
+      incr n 1
+      set path $dir
    }
+}
+if {$n == 1} {
+   set arg $path
+} elif {$n > 1} {
+   reportError ...
 }
 ```
 
