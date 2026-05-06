@@ -6,7 +6,9 @@ From the user's perspective, it would be helpful if labels could also be used to
 
 ## Implementation
 
-In the procedure `runModuleUse` check whether the given argument is a label. If yes, replace it with the corresponding directory defined with `modulepath-label`. Sample code:
+In the procedure `runModuleUse` check whether the given argument is a label. If yes, replace it with the corresponding directory defined with `modulepath-label`. If multiple directories are labeled with the same string, exit with an error message.
+
+Sample code:
 ```
 set n 0
 set path {}
@@ -19,7 +21,7 @@ foreach {dir label} [array get ::g_modulepathLabel] {
 if {$n == 1} {
    set arg $path
 } elif {$n > 1} {
-   reportError ...
+   reportErrorAndExit ...
 }
 ```
 
