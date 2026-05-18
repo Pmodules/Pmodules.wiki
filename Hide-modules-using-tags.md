@@ -31,17 +31,20 @@ The module will be removed soon.
 
 Another drawback is that the dates are fixed. While this is ok for deprecation, it might not be the best solution for changing a release stage from 'development' to 'testing' or from 'testing' to 'stable' since development and/or testing takes longer than expected.
 
+## Proposal
+
+Instead of implementing release stage by hiding modules tagged with certain dates, release stages can be implemented by tagging modules and the ability to show or hide modules using tags. The hiding level by tag corresponds to the 'soft' hiding level of the `module-hide` command.
+
 ## Implementation
 
-Two new configuration options
-
-soft-hidden:
+A new configuration option has to be implemented:
 ```
 module config avail_hide_tagged 'TAG1:TAG2...'
 ```
-hard-hidden:
-```
-module config hide_tagged 'TAG1:TAG2...'
-```
+Modules tagged with a tag in the given list are hidden.
 
-In `proc getModuleHidingLevel` add test whether module is tagged with a hiding tag and return level if.
+The corresponding environment variable is `MODULES_AVAIL_HIDE_TAGGED`. The value is a list of tags:
+```
+MODULES_AVAIL_HIDE_TAGGED=TAG1:TAGS...
+```
+In the procedure `getModuleHidingLevel` a test has to be added whether a module is hidden by a tag or not.
