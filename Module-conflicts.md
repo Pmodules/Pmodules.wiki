@@ -10,6 +10,9 @@ Currently Loaded Modulefiles:
 Instead of having to explicitly define conflicts between modules with the same name, it would generally be easier to define these types of conflicts implicitly via a configuration option. 
 
 ## Implementation
+
+A new configuration option has to be implemented:
 ```
 module config implicit_conflicts 1|0
 ```
+If set to 1, implicit conflicts are enabled otherwise disabled. The default is 0. The default can be changed during compile time with the configure option `--enable-implicit-conflicts`.
