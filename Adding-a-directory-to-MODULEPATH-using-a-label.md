@@ -4,27 +4,14 @@ Label strings can be assigned to directories in modulepath with the procedure `m
 
 From the user's perspective, it would be helpful if labels could also be used to add directories to modulepath. Concise labels are easier to remember and less error prone while typing the command.
 
+The use of labels also serves as a means of abstraction. If the label remains the same, the directory can be changed without affecting the user. Furthermore, it is possible to add or remove multiple directories to modulepath at once with a single `module use|unuse` command. 
+
 ## Implementation
 
-In the procedure `runModuleUse` check whether the given argument is a label. If yes, replace it with the corresponding directory defined with `modulepath-label`. If multiple directories are labeled with the same string, exit with an error message.
+In the procedure `runModuleUse` loop over all arguments and check whether an argument is a label. If yes, replace it with the corresponding directory defined with `modulepath-label`.
 
-Sample code:
-```
-set n 0
-set path {}
-foreach {dir label} [array get ::g_modulepathLabel] {
-   if {$arg eq $label} {
-      incr n 1
-      set path $dir
-   }
-}
-if {$n == 1} {
-   set arg $path
-} elif {$n > 1} {
-   reportErrorAndExit ...
-}
-```
+## Caveats
 
-## Restrictions/caveats
+If users are not aware that the same label can be used for multiple directories, this can lead to errors or unexpected behavior.
 
-If multiple directories are labeled with the same string, the first match is used.
+If this is considered a problem, a configuration option (e.g. `allow_label_reuse`) can be implemented to either prevent or allow the same label from being assigned to different directories. 
