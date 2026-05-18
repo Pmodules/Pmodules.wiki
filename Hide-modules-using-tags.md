@@ -12,6 +12,25 @@ The Tcl Environment Modules currently support release cycle with the command `mo
 
 With the option `--all` a user can query information about all modules independently from the assigned release stage. However, it is not possible to obtain information about modules with the release stages 'development' and 'stable' only.
 
+Implementing more than three release stages is difficult using the existing mechanisms. In many cases it would be better to have more than three release stages. For example
+
+**development**<br>
+The module is under development and not yet ready to use.
+
+**unstable|testing**<br>
+The module is ready for testing but might be changed/updated or even removed without further notice.
+
+**stable**<br>
+The module is ready to use and will not be changed any more.
+
+**deprecated**<br>
+The module is still available but should not be used any more.
+
+**to-be-removed**<br>
+The module will be removed soon.
+
+Another drawback is that the dates are fixed. While this is ok for deprecation, it might not be the best solution for changing a release stage from 'development' to 'testing' or from 'testing' to 'stable' since development and/or testing takes longer than expected.
+
 ## Implementation
 
 Two new configuration options
