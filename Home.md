@@ -1,4 +1,9 @@
 * Pmodules Wiki
   * [Differences between Pmodules and Modules](https://github.com/Pmodules/Pmodules/wiki/Differences-between-Pmodules-and-Modules)
-  * Design notes
-    * [Hiding modules by tag](https://github.com/Pmodules/Pmodules/wiki/hiding-by-tag)
+* Design notes
+  * [Adding a directory to MODULEPATH using a label](https://github.com/Pmodules/Pmodules/wiki/Adding-a-directory-to-MODULEPATH-using-a-label)
+  * [Hide modules using tags](https://github.com/Pmodules/Pmodules/wiki/Hide-modules-using-tags)
+  * [Set environment variables for installation path](https://github.com/Pmodules/Pmodules/wiki/Set-environment-variables-for-installation-path)
+  * [Module conflicts](https://github.com/Pmodules/Pmodules/wiki/Module-conflicts)
+  * [Path manipulations](https://github.com/Pmodules/Pmodules/wiki/Path-manipulations)
+  * [Overlays](https://github.com/Pmodules/Pmodules/wiki/Overlays)
