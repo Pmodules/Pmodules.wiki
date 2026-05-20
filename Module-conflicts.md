@@ -16,3 +16,6 @@ A new configuration option has to be implemented:
 module config implicit_conflicts 1|0
 ```
 If set to 1, implicit conflicts are enabled otherwise disabled. The default is 0. The default can be changed during compile time with the configure option `--enable-implicit-conflicts`.
+
+## Comments from Xavier
+The [`unique_name_loaded`](https://modules.readthedocs.io/en/latest/module.html#mconfig-unique_name_loaded) configuration option is made for this use case
