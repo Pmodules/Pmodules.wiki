@@ -15,3 +15,6 @@ In the procedure `runModuleUse` loop over all arguments and check whether an arg
 If users are not aware that the same label can be used for multiple directories, this can lead to errors or unexpected behavior.
 
 If this is considered a problem, a configuration option (e.g. `allow_label_reuse`) can be implemented to either prevent or allow the same label from being assigned to different directories. 
+
+## Comments from Xavier
+Could you please elaborate on how the labels are defined and resolved
