@@ -28,5 +28,5 @@ BOOST_PREFIX=/opt/boost/1.88.0
 BOOST_HOME=/opt/boost/1.88.0
 ```
 
-
-
+## Comments from Xavier
+Could you elaborate on how do we know at the modulefile level what value to set to these variables
