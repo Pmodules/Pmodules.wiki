@@ -10,8 +10,8 @@ ROOT/modulefiles/d<sub>1</sub>/d<sub>2</sub>/.../d<sub>n-1</sub>/d<sub>n</sub>NA
 
 1. get the relative modulefile by removing all directories including `modulefiles` from the absolute modulefile
 2. pairwise reverse the elements of the relative modulefile.
-3. prepend the `ROOT` directory to the relative directory we computed in the step 2. 
-4. The absolute directory computed in the step three is the installation prefix:
+3. prepend the `ROOT` directory to the relative directory computed in the previous step. 
+4. The absolute directory computed in step three is the installation prefix:<br>
    ROOT/NAME/VERSION/d<sub>n-1</sub>/d<sub>n</sub>/.../d<sub>1</sub>/d<sub>2</sub>
 
 
@@ -21,12 +21,6 @@ installation prefix: `DIR/NAME/VERSION`
 
 DIR/modulefiles/COMPILER/COMPILER_VERSION/NAME/VERSION
 DIR/NAME/VERSION/COMPILER/COMPILER_VERSION
-
-DIR/modulefiles/MPI/MPI_VERSION/COMPILER/COMPILER_VERSION/NAME/VERSION
-DIR/NAME/VERSION/COMPILER/COMPILER_VERSION/MPI/MPI_VERSION
-
-DIR/HDF5/modulefiles/hdf5/HDF5_VERSION/MPI/MPI_VERSION/COMPILER/COMPILER_VERSION/NAME/VERSION
-DIR/HDF5/NAME/VERSION/COMPILER/COMPILER_VERSION/MPI/MPI_VERSION/hdf5/HDF5_VERSION
 
 Instead of explicitly setting these environment variables in a modulefile they can be set implicit - provided the installation prefix is known. 
 
