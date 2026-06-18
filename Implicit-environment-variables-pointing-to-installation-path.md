@@ -2,7 +2,7 @@
 
 Tools such as CMake and autotools use environment variables to determine the installation directory of software packages.   For example CMake is using `<PACKAGE>_ROOT`: since CMake 3.12, find_package() automatically searches `<PackageName>_ROOT` as a hint. The variable typically points to the prefix of the installation (the root from which `bin/`, `lib/`, `include/` etc. hang). Other tools are looking for environment variables like `<PACKAGE>_PREFIX` or `<PACKAGE>_HOME`.
 
-When a modulefile is executed, the installation prefix must be known in one way or another. Either it has to be specified explicitly in the modulefile or it can be derived from other information. Assuming `<PACKAGE>_ROOT` is know, the environment variables `<PACKAGE>_PREFIX` and `<PACKAGE_HOME` set the value of `<PACKAGE>_ROOT` implicit.
+In most cases, the software provided via a module is installed entirely in a subdirectory. When a modulefile is executed, this subdirectory must be known in one way or another. Either it has to be specified explicitly in the modulefile or it can be derived from other information. Assuming `<PACKAGE>_ROOT` is know, the environment variables `<PACKAGE>_PREFIX` and `<PACKAGE_HOME` can be set to the value of `<PACKAGE>_ROOT` implicit.
 
 In Pmodules the installation prefix can be derived from the absolute path of the modulefile name with the following algorithm:
 
@@ -29,7 +29,7 @@ installation prefix: `/opt/psi/overlays/Alps/MPI/hdf5/1.14.6/openmpi/5.0.10/gcc/
 
 ## Implementation
 
-As mentioned above the installation prefix must be known while evaluating the modulefile. 
+As mentioned above the installation prefix must be known while executing the modulefile. Otherwise it wouldn't be possible to change the values of environment variables like `PAHTH`, `MANPATH`, `LD_LIBRARY_PATH` etc.
 https://modules.readthedocs.io/en/latest/design/linked-envvars.html
 
 
