@@ -2,9 +2,11 @@
 
 Tools such as CMake and autotools use environment variables to determine the installation directory of software packages.   For example CMake is using `<PACKAGE>_ROOT`: since CMake 3.12, find_package() automatically searches `<PackageName>_ROOT` as a hint. The variable typically points to the prefix of the installation (the root from which `bin/`, `lib/`, `include/` etc. hang). Other tools are looking for environment variables like `<PACKAGE>_PREFIX` or `<PACKAGE>_HOME`.
 
-When a modulefile is executed, the installation prefix must be known in one way or another. Either it has to be specified explicitly or it can be derived from other information. In Pmodules the installation prefix can be derived from the modulefile with the following algorithm:
+When a modulefile is executed, the installation prefix must be known in one way or another. Either it has to be specified explicitly in the modulefile or it can be derived from other information. Assuming `<PACKAGE>_ROOT` is know, the environment variables `<PACKAGE>_PREFIX` and `<PACKAGE_HOME` set the value of `<PACKAGE>_ROOT` implicit.
 
-The name of a modulefile always follows the following pattern whereby n is 0 or an even number :
+In Pmodules the installation prefix can be derived from the absolute path of the modulefile name with the following algorithm:
+
+The name of a modulefile always follows the following pattern whereby n is an even number or zero:
 
 ROOT/modulefiles/d<sub>1</sub>/d<sub>2</sub>/.../d<sub>n-1</sub>/d<sub>n</sub>NAME/VERSION`
 
@@ -14,22 +16,22 @@ ROOT/modulefiles/d<sub>1</sub>/d<sub>2</sub>/.../d<sub>n-1</sub>/d<sub>n</sub>NA
 4. The absolute directory computed in step three is the installation prefix:<br>
    ROOT/NAME/VERSION/d<sub>n-1</sub>/d<sub>n</sub>/.../d<sub>1</sub>/d<sub>2</sub>
 
+**Note:**<br>
+While a module file is being executed, the installation prefix can be retrieved using the ‘PREFIX’ variable.
 
-For non-hierarchical groups:</br>
-modulefile: `DIR/modulefiles/NAME/VERSION`</br>
-installation prefix: `DIR/NAME/VERSION`
+**Examples:**<br>
+modulefile: `/opt/psi/Programming/modulefiles/gcc/15.2.0`</br>
+installation prefix: `/opt/psi/Programming/gcc/15.2.0/`
 
-DIR/modulefiles/COMPILER/COMPILER_VERSION/NAME/VERSION
-DIR/NAME/VERSION/COMPILER/COMPILER_VERSION
+modulefile: `/opt/psi/overlays/Alps/MPI/modulefiles/gcc/14.3.0/openmpi/5.0.10/hdf5/1.14.6`
+installation prefix: `/opt/psi/overlays/Alps/MPI/hdf5/1.14.6/openmpi/5.0.10/gcc/14.3.0/`
 
-Instead of explicitly setting these environment variables in a modulefile they can be set implicit - provided the installation prefix is known. 
-
-
-
-
-For this a configuration option has to be implemented listing the environment variables which should be set to the prefix of the installation path.
 
 ## Implementation
+
+As mentioned above the installation prefix must be known while evaluating the modulefile. 
+https://modules.readthedocs.io/en/latest/design/linked-envvars.html
+
 
 Implement the configuration option
 ```
