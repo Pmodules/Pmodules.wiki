@@ -20,10 +20,10 @@ ROOT/modulefiles/d<sub>1</sub>/d<sub>2</sub>/.../d<sub>n-1</sub>/d<sub>n</sub>NA
 While a module file is being executed, the installation prefix can be retrieved using the ‘PREFIX’ variable.
 
 **Examples:**<br>
-modulefile: `/opt/psi/Programming/modulefiles/gcc/15.2.0`</br>
+modulefile: `/opt/psi/Programming/modulefiles/gcc/15.2.0`<br>
 installation prefix: `/opt/psi/Programming/gcc/15.2.0/`
 
-modulefile: `/opt/psi/overlays/Alps/MPI/modulefiles/gcc/14.3.0/openmpi/5.0.10/hdf5/1.14.6`
+modulefile: `/opt/psi/overlays/Alps/MPI/modulefiles/gcc/14.3.0/openmpi/5.0.10/hdf5/1.14.6`<br>
 installation prefix: `/opt/psi/overlays/Alps/MPI/hdf5/1.14.6/openmpi/5.0.10/gcc/14.3.0/`
 
 
