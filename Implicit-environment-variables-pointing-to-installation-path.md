@@ -8,7 +8,7 @@ In Pmodules the installation prefix can be derived from the absolute path of the
 
 The name of a modulefile always follows the following pattern whereby n is an even number or zero:
 
-ROOT/modulefiles/d<sub>1</sub>/d<sub>2</sub>/.../d<sub>n-1</sub>/d<sub>n</sub>NAME/VERSION`
+ROOT/modulefiles/d<sub>1</sub>/d<sub>2</sub>/.../d<sub>n-1</sub>/d<sub>n</sub>NAME/VERSION
 
 1. get the relative modulefile by removing all directories including `modulefiles` from the absolute modulefile
 2. pairwise reverse the elements of the relative modulefile.
